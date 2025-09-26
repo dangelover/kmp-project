@@ -1,0 +1,42 @@
+CREATE TABLE  ExpenseEntity(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    amount REAL NOT NULL,
+    categoryName TEXT NOT NULL,
+    description TEXT NOT NULL
+);
+--ESTA QUERY SOLO SE EJECUTARA UNA SOLA VEZ
+-- INSERT INTO ExpenseEntity (amount, categoryName, description)
+-- VALUES
+--     (70.0, 'GROCERIES', 'Weekly buy'),
+--     (10.2, 'SNACKS', 'Homies'),
+--     (21000.0, 'CAR', 'Audi A1'),
+--     (15.0, 'COFFEE', 'Beans and cream'),
+--     (25.0, 'PARTY', 'Weekend party'),
+--     (120.0, 'HOUSE', 'Expenses'),
+--     (25.0, 'OTHER', 'CLEANING');
+
+--de esta forma vamos a darle un nombre en especifico a nuestro inser para poder llamarlo desde nuestra funciones en kt
+insert:
+--creamos el insert para nuestra tabla
+INSERT INTO ExpenseEntity (amount, categoryName, description)
+-- lo declaramos de esta forma porque no sabemos que valores le vamos a poner
+VALUES (?,?,?);
+update:
+UPDATE ExpenseEntity
+SET amount = ?,
+categoryName = ?,
+description = ?
+WHERE id = ?;
+selectAll:
+SELECT * FROM ExpenseEntity;
+selectCategories:
+SELECT "GROCERIES" AS categoryName
+UNION SELECT "SNACKS"
+UNION SELECT "CAR"
+UNION SELECT "COFFEE"
+UNION SELECT "PARTY"
+UNION SELECT "HOUSE"
+UNION SELECT "OTHER";
+delete:
+DELETE FROM ExpenseEntity
+WHERE id = ?;
